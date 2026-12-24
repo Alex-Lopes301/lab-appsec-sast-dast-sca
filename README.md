@@ -60,6 +60,23 @@ docker run --rm -v ${PWD}:/zap/wrk zaproxy/zap-stable zap-baseline.py -t http://
 
 Alvo de treino intencionalmente vulnerável, com dependências antigas de propósito; os números não representam uma aplicação de produção. DAST apenas baseline/passivo, sem autenticação e sem ataques ativos. SAST com regras públicas, sem regras customizadas. Achados do SAST validados manualmente; alertas do DAST interpretados a partir do relatório, sem exploração de prova de conceito.
 
+## Evidências
+
+Prints e saídas da execução na pasta [`evidencias`](evidencias):
+
+- [Resumo Trivy — altas e críticas](evidencias/Report_Summary-altas-criticas.txt)
+- Execução do Trivy baixando o banco de vulnerabilidades:
+
+![Trivy em execução](evidencias/rodando-docker-trivy.png)
+
+- Comando Trivy filtrado por severidade HIGH,CRITICAL:
+
+![Comando Trivy HIGH,CRITICAL](evidencias/comando-docker-vulnerabiliades.png)
+
+- Alertas do DAST (OWASP ZAP baseline):
+
+![Relatório ZAP](evidencias/image.png)
+
 ## Autor
 
 Alex Lopes — cibersegurança, SOC/defesa e segurança de aplicações. Portfólio: https://alexgleiton.com.br
